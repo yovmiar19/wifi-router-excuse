@@ -1,7 +1,9 @@
 """Wi-Fi router excuse entry for make.fun.
 
 Writes one single line (at most 180 characters) to
-/output/entry.txt, the path the grader reads.
+/output/entry.txt, the path the grader reads. The router
+panics at 99%: finish the download and it gets unplugged
+to "fix" the printer, and it has seen the printer's fate.
 """
 
 from pathlib import Path
@@ -24,6 +26,7 @@ def main() -> None:
     check(LINE)
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
+    # No trailing newline: the gate reads exactly one line.
     out.write_text(LINE, encoding="utf-8")
     print(f"{len(LINE)} chars: {LINE}")
 
